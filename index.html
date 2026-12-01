@@ -1,0 +1,99 @@
+<script>
+const menus=[
+[
+["Lunes · Casa","2 huevos + 2 tostadas integrales + fruta","Pollo a la plancha + ¾ taza arroz + ensalada","Yogur griego + fruta","Tortilla de verduras + papa pequeña"],
+["Martes · Gym / Trujillo","Avena con leche + 2 huevos + plátano (post-gym)","Pollo a la plancha + arroz + ensalada; pedir salsa aparte","Yogur griego + fruta","Pescado a la plancha + camote + verduras"],
+["Miércoles · Gym / clases largas","Pan integral + 2 huevos + yogur (post-gym)","Menú: pollo o pescado + arroz/papa + ensalada","Sándwich integral de pollo + mandarina para llevar","Tortilla de verduras + papa sancochada"],
+["Jueves · Gym","Pan integral + huevos + queso fresco + leche","Carne magra + arroz + ensalada","Yogur griego + fruta","Atún con papa, tomate y pepino"],
+["Viernes · Recuperación","Omelette + pan integral + fruta","Lentejas + arroz + huevo o pollo + ensalada","Fruta + queso fresco","Pollo deshilachado + verduras + camote"],
+["Sábado · Flexible","Avena con leche + plátano + huevos","Pescado sudado + arroz + ensalada","Yogur griego + fruta","Sándwich de pollo + verduras"],
+["Domingo · Desayuno fuera","Pan con pollo o huevo + café con leche","Almuerzo familiar: proteína + arroz/papa + ensalada","Fruta + queso fresco","Tortilla de verduras + pan o papa"]
+],
+[
+["Lunes · Casa","Yogur griego + avena + fresas + 2 huevos","Bowl de pollo + quinua + verduras","Manzana + queso fresco","Crema de zapallo + sándwich de atún"],
+["Martes · Gym / Trujillo","Pan integral + huevos + plátano (post-gym)","Lomo saltado casero o menú: carne, arroz y ensalada; poca salsa","Yogur + fruta","Pollo al horno + papa + brócoli"],
+["Miércoles · Gym / clases largas","Avena con leche + yogur + fruta","Pescado a la plancha + arroz + ensalada","Sándwich de pollo + fruta para llevar","Omelette + camote + verduras"],
+["Jueves · Gym","Tostadas + queso fresco + huevos + fruta","Pollo guisado + arroz + ensalada","Yogur + nueces","Ensalada tibia de lentejas + huevo"],
+["Viernes · Recuperación","Pan con palta + huevos + leche","Pescado sudado + papa + ensalada","Fruta + yogur","Tacos de pollo en tortillas de maíz + verduras"],
+["Sábado · Flexible","Panqueques de avena + yogur","Bowl de garbanzos + atún + verduras","Fruta + almendras","Tortilla de verduras + papa"],
+["Domingo · Desayuno fuera","Pan con huevo o pollo + café con leche","Almuerzo familiar equilibrado","Yogur o fruta","Sopa de pollo con papa y verduras"]
+],
+[
+["Lunes · Casa","Avena + leche + fruta + huevos","Pollo al limón + camote + ensalada","Yogur griego","Ensalada de atún + papa + verduras"],
+["Martes · Gym / Trujillo","Huevos + pan integral + fruta","Menú: pollo a la plancha + arroz + ensalada","Yogur + plátano","Pescado al horno + quinua + verduras"],
+["Miércoles · Gym / clases largas","Yogur + avena + plátano + huevos","Carne magra + papa + ensalada","Sándwich de pollo + fruta","Tortilla de espinaca + pan integral"],
+["Jueves · Gym","Pan integral + queso fresco + huevos","Lentejas + arroz + pollo/huevo + ensalada","Fruta + yogur","Pollo salteado + verduras + arroz"],
+["Viernes · Recuperación","Omelette + tostadas + fruta","Pescado + quinua + ensalada","Queso fresco + fruta","Sopa de verduras + sándwich de pollo"],
+["Sábado · Flexible","Avena nocturna + yogur + fruta","Bistec magro + arroz + verduras","Yogur + nueces","Camote relleno de pollo + ensalada"],
+["Domingo · Desayuno fuera","Pan con pollo/huevo + café con leche","Almuerzo familiar equilibrado","Fruta + queso fresco","Huevos revueltos + verduras + papa"]
+],
+[
+["Lunes · Casa","Panqueques de avena + yogur + fruta","Pollo a la plancha + arroz + ensalada","Yogur griego + almendras","Crema de verduras + huevo + tostada"],
+["Martes · Gym / Trujillo","Avena con leche + huevos + fruta","Pescado + arroz + ensalada (fuera)","Sándwich de pollo + fruta","Carne magra + camote + verduras"],
+["Miércoles · Gym / clases largas","Tostadas + huevos + queso fresco","Pollo + papa/arroz + ensalada (fuera)","Yogur bebible alto en proteína + fruta","Atún con papa y verduras"],
+["Jueves · Gym","Yogur + avena + fruta + huevos","Carne magra + quinua + verduras","Fruta + queso fresco","Tortilla de verduras + camote"],
+["Viernes · Recuperación","Huevos + pan integral + papaya","Guiso de lentejas + pollo + ensalada","Yogur + fruta","Pescado + verduras + papa"],
+["Sábado · Flexible","Avena + plátano + leche + huevos","Ensalada de garbanzos + pollo","Fruta + nueces","Sándwich de atún + verduras"],
+["Domingo · Desayuno fuera","Pan con pollo o huevo + café con leche","Almuerzo familiar equilibrado","Yogur o fruta","Sopa casera + huevo o pollo"]
+]
+];
+const recipes=[
+["Avena cremosa + huevos","40 g avena, 200 ml leche, 1 plátano pequeño, canela, 2 huevos.","Cocina avena, leche y canela 5–7 min; añade plátano. Prepara los huevos aparte."],
+["Pollo a la plancha con arroz","120–140 g pollo, ¾ taza arroz cocido, 1–2 tazas ensalada, 1 cdta aceite.","Sazona con limón, ajo y pimienta. Cocina completamente en sartén. Sirve con arroz y ensalada."],
+["Pescado con camote","130–150 g pescado, 150 g camote, 1–2 tazas verduras, 1 cdta aceite.","Sancocha camote. Cocina pescado al horno o sartén con limón y ajo hasta que esté hecho. Acompaña con verduras."],
+["Tortilla de verduras","2 huevos, 1 taza verduras, 25 g queso fresco, 1 papa pequeña.","Saltea verduras con poco aceite. Añade huevos batidos y queso; cocina tapado. Sirve con papa sancochada."],
+["Lentejas con arroz y huevo","¾ taza lentejas cocidas, ½ taza arroz cocido, 1 huevo, tomate, cebolla, ajo.","Haz aderezo con 1 cdta aceite, cebolla, ajo y tomate. Añade lentejas y agua; cocina 8–10 min. Sirve con arroz y huevo."],
+["Atún con papa","1 lata atún en agua escurrida, 180 g papa, tomate, pepino, limón.","Sancocha papa y mezcla con atún y verduras. Aliña con limón, pimienta y 1 cdta aceite."],
+["Sándwich integral de pollo","2 rebanadas pan integral, 90–100 g pollo cocido, tomate, lechuga, ¼ palta.","Deshilacha pollo. Arma con verduras y palta; limita mayonesa."],
+["Pescado sudado","140 g pescado, 1 tomate, ¼ cebolla, limón, culantro, ½–¾ taza arroz cocido.","Coloca cebolla y tomate con chorrito de agua. Añade pescado, limón y culantro; tapa y cocina 8–12 min."],
+["Bowl de quinua y pollo","120 g pollo, ¾ taza quinua cocida, verduras 1 taza, limón.","Cocina quinua lavada hasta tierna. Cocina pollo a la plancha y sirve con verduras y limón."],
+["Panqueques de avena","40 g avena molida, 1 huevo, ½ plátano, 2 cdas leche, yogur natural.","Licúa o mezcla, cocina porciones pequeñas en sartén antiadherente. Sirve con yogur y fruta."],
+["Garbanzos con atún","¾ taza garbanzos cocidos, ½ lata atún, tomate, pepino, limón.","Enjuaga garbanzos cocidos, mezcla con atún y verduras. Aliña con limón y aceite medido."],
+["Sopa de pollo con verduras","100 g pollo, 1 papa pequeña, zapallo, zanahoria opcional, apio, fideos opcionales.","Hierve pollo con verduras y papa hasta que estén cocidos. Deshilacha el pollo y devuelve a la sopa."]
+];
+const shopping={"Proteínas":["Pollo 700–900 g","Pescado 400–500 g","Atún en agua 2 latas","Huevos 12","Carne magra 150 g","Yogur griego natural 700–900 g","Leche 1 litro","Queso fresco 100–150 g"],"Carbohidratos":["Avena 200 g","Arroz 250–300 g en crudo","Papa 600 g","Camote 300–400 g","Pan integral 1 paquete","Quinua 100 g en seco","Lentejas o garbanzos 150–200 g en seco"],"Frutas":["Plátanos 4","Manzana/mandarina 4","Papaya o fresas 1 porción"],"Verduras":["Tomates 5","Pepino 2","Lechuga 1","Espinaca 1 atado","Brócoli 1 pequeño","Zapallo/zapallito/vainitas 400 g","Cebolla 2","Limones 5","Ajo, apio y culantro"],"Grasas y extras":["Palta 2 pequeñas","Nueces/almendras 80 g","Aceite","Canela, pimienta y hierbas"]};
+const $=id=>document.getElementById(id); const read=k=>{try{return JSON.parse(localStorage.getItem("pink12_"+k)||"{}")}catch(e){return {}}}; const write=(k,v)=>localStorage.setItem("pink12_"+k,JSON.stringify(v));
+let current=1;
+function go(id){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function initWeeks(){for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent="Semana "+i;$("weekSelect").appendChild(o)}let s=read("settings");current=s.current||1;$("weekSelect").value=current;$("weekSelect").onchange=e=>{current=+e.target.value;write("settings",{current});render()}}
+function render(){let idx=(current-1)%4;let custom=read("aiPlans")[current];let week=(custom&&custom.menu)?custom.menu:menus[idx];$("homeWeek").textContent=current+" / 12";$("weekBadge").textContent="Semana "+current;$("shopWeek").textContent=current;$("menuOut").innerHTML=week.map(d=>`<div class="day"><h3>${d[0]}</h3>${d.slice(1).map((m,i)=>`<div class="meal"><b>${["Desayuno","Almuerzo","Merienda","Cena"][i]}:</b> ${m}</div>`).join("")}</div>`).join("");$("recipeOut").innerHTML=((custom&&custom.recipes)?custom.recipes:recipes).map(r=>`<details class="recipe"><summary>${r[0]}</summary><p><b>Ingredientes:</b> ${r[1]}</p><p><b>Preparación:</b> ${r[2]}</p></details>`).join("");let checks=read("shopchecks");let shop=(custom&&custom.shopping)?custom.shopping:shopping;$("shopOut").innerHTML=Object.entries(shop).map(([cat,items])=>`<div class="day"><h3>${cat}</h3>${items.map((x,i)=>{let key=current+"_"+cat+"_"+i;return `<label class="check"><input type="checkbox" data-shop="${key}" ${checks[key]?"checked":""}>${x}</label>`}).join("")}</div>`).join("");document.querySelectorAll("[data-shop]").forEach(c=>c.onchange=()=>{let o=read("shopchecks");o[c.dataset.shop]=c.checked;write("shopchecks",o)});let daily=read("daily");let n=Object.keys(daily).filter(d=>{let dt=new Date(d+"T12:00:00");let start=new Date();start.setDate(start.getDate()-(current-1)*7-6);let end=new Date();end.setDate(end.getDate()-(current-1)*7);return dt>=start&&dt<=end}).length;$("weekProgress").style.width=Math.min(100,n/7*100)+"%";$("progressText").textContent=n+" de 7 días registrados esta semana"}
+function saveDaily(){let d=$("date").value||new Date().toISOString().slice(0,10);let h=[...document.querySelectorAll("#habits input")].filter(x=>x.checked).map(x=>x.value);let o=read("daily");o[d]={breakfast:$("breakfast").value,lunch:$("lunch").value,snack:$("snack").value,dinner:$("dinner").value,water:$("water").value,protein:$("protein").value,energy:$("energy").value,hunger:$("hunger").value,notes:$("notes").value,habits:h};write("daily",o);$("dailyMsg").textContent="Guardado ♡";render()}
+function saveReview(){let d=$("reviewDate").value||new Date().toISOString().slice(0,10);let r={week:current,date:d,weight:$("rWeight").value,waist:$("rWaist").value,hip:$("rHip").value,adherence:$("adherence").value,energy:$("rEnergy").value,performance:$("rPerformance").value,hunger:$("rHunger").value,notes:$("rNotes").value};let o=read("reviews");o[current]=r;write("reviews",o);let rec=[];if(r.energy==="Baja"||r.hunger==="Alta"||r.performance==="Disminuyó"){rec.push("Prioridad: no recortes comida. Revisa si estás comiendo suficiente, distribuye una merienda con proteína y carbohidrato, y prioriza sueño y recuperación.");}if(r.adherence==="Menos de la mitad"||r.adherence==="50–74%"){rec.push("Prioridad: organización. Prepara 1–2 proteínas y carbohidratos por adelantado y lleva una merienda los miércoles. Mantén porciones por ahora.");}if(r.performance==="Mejoró"&&(r.waist===""||r.waist)){rec.push("Señal favorable: mantén alimentación y progresión de cargas; no hace falta reducir porciones solo por el peso.");}if(!rec.length)rec.push("Mantén el esquema una semana más y observa la tendencia. Cambia una sola cosa a la vez si hay una dificultad concreta.");if(current<12)rec.push("La semana "+(current+1)+" queda preparada con un menú alternativo y la misma estructura de comidas. Revisa hambre, energía y rendimiento antes de hacer cambios de porciones.");else rec.push("Has completado las 12 semanas. Revisa el conjunto de medidas, fotos, fuerza y bienestar antes de definir una nueva etapa.");let report="REVISIÓN · SEMANA "+current+"\nPeso: "+(r.weight||"sin dato")+" kg · Cintura: "+(r.waist||"sin dato")+" cm · Cadera: "+(r.hip||"sin dato")+" cm\nAdherencia: "+r.adherence+" · Energía: "+r.energy+" · Rendimiento: "+r.performance+" · Hambre nocturna: "+r.hunger+"\n\nRECOMENDACIONES:\n• "+rec.join("\n• ")+"\n\nNotas: "+r.notes;$("recommendation").textContent=report;renderHistory();if(current<12){current++;$("weekSelect").value=current;write("settings",{current});render()}}
+function copyReview(){let r=read("reviews")[current]||read("reviews")[current-1];if(!r){alert("Guarda primero tu revisión.");return}let txt=JSON.stringify(r,null,2);navigator.clipboard?.writeText(txt).then(()=>alert("Resumen copiado ♡")).catch(()=>alert(txt))}
+function renderHistory(){let o=read("reviews");$("historyOut").innerHTML=Object.values(o).sort((a,b)=>a.week-b.week).map(r=>`<div class="day"><b>Semana ${r.week} · ${r.date}</b><br>Peso ${r.weight||"—"} kg · Cintura ${r.waist||"—"} cm · Cadera ${r.hip||"—"} cm<br>Adherencia: ${r.adherence}; energía: ${r.energy}; glúteos: ${r.performance}; hambre: ${r.hunger}</div>`).join("")||"Todavía no hay revisiones guardadas."}
+function saveGym(){let o=read("gym"),d=$("gymDate").value||new Date().toISOString().slice(0,10);o[d]=o[d]||[];o[d].push({exercise:$("exercise").value,load:$("load").value,sets:$("sets").value,notes:$("gymNotes").value});write("gym",o);renderGym()}
+function renderGym(){let o=read("gym");$("gymHistory").innerHTML=Object.entries(o).sort().reverse().map(([d,a])=>`<div class="day"><b>${d}</b><br>${a.map(x=>`${x.exercise}: ${x.load||"—"} kg · ${x.sets||"—"}`).join("<br>")}</div>`).join("")}
+function exportData(){let data={settings:read("settings"),daily:read("daily"),reviews:read("reviews"),gym:read("gym"),shopchecks:read("shopchecks"),aiPlans:read("aiPlans")};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-pink-premium-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{let x=JSON.parse(rd.result);Object.entries(x).forEach(([k,v])=>write(k,v));initWeeks();render();renderHistory();renderGym();alert("Copia restaurada ♡")};rd.readAsText(f)}
+function uncheckShop(){document.querySelectorAll("[data-shop]").forEach(c=>{c.checked=false;let o=read("shopchecks");o[c.dataset.shop]=false;write("shopchecks",o)})}
+
+function makeAIPrompt(){
+ let review=read("reviews")[current]||read("reviews")[current-1]||{};
+ let daily=read("daily"),gym=read("gym"),plans=read("aiPlans");
+ let recentDays=Object.entries(daily).slice(-7);
+ let recentGym=Object.entries(gym).slice(-14);
+ let usedRecipes=[];
+ Object.values(plans).forEach(p=>{if(Array.isArray(p.recipes))p.recipes.forEach(r=>r[0]&&usedRecipes.push(r[0]))});
+ recipes.forEach(r=>usedRecipes.push(r[0]));
+ let profile={age:21,weight_kg:51,height_cm:151,goal:"recomposición corporal: mejorar fuerza y desarrollo de glúteos, y trabajar composición corporal sin pérdida rápida de peso",avoid:["beterraga","mucha zanahoria"],schedule:"Gimnasio martes, miércoles y jueves por la mañana; clases en Trujillo martes y miércoles; miércoles clases hasta 21:50; almuerza fuera martes y miércoles; domingo desayuna fuera",current_week:current,previous_recipes_to_avoid_repeating:[...new Set(usedRecipes)].slice(-25),latest_review:review,recent_daily_logs:recentDays,recent_training:recentGym};
+ let prompt=`Actúa como asistente de planificación alimentaria deportiva, prudente y basada en hábitos. Usa este perfil y los registros para crear un MENÚ NUEVO y RECETAS COMPLETAMENTE NUEVAS (sin repetir los nombres ni ideas principales de previous_recipes_to_avoid_repeating) para la semana ${current}. No diagnostiques ni prescribas calorías agresivas. No prometas pérdida localizada abdominal. Mantén alimentación suficiente para entrenar. Proteína orientativa 85–100 g/día si no hay contraindicación. Respeta alimentos evitados y horarios. Incluye 7 días, desayuno, almuerzo, merienda y cena; opciones realistas en Perú, alternativas para almuerzos fuera martes/miércoles y merienda portátil para el miércoles largo. Incluye recetas nuevas con cantidades por porción, pasos claros y lista de compras semanal para una persona con cantidades. Ajusta según hambre, energía y rendimiento; si hay fatiga/hambre alta, no reduzcas comida. Devuelve ÚNICAMENTE JSON válido, sin markdown, con esta estructura exacta: {"menu":[["Lunes · ...","desayuno","almuerzo","merienda","cena"],["Martes · ...","...","...","...","..."],["Miércoles · ...","...","...","...","..."],["Jueves · ...","...","...","...","..."],["Viernes · ...","...","...","...","..."],["Sábado · ...","...","...","...","..."],["Domingo · ...","...","...","...","..."]],"recipes":[["Nombre receta nueva","Ingredientes con cantidades","Preparación paso a paso"],["...","...","..."]],"shopping":{"Proteínas":["..."],"Carbohidratos":["..."],"Frutas":["..."],"Verduras":["..."],"Otros":["..."]},"coach_note":"Breve explicación de los ajustes y advertencias prudentes."}. Deben ser 7 días y al menos 8 recetas nuevas. No inventes cambios de medidas si no hay datos. Perfil y registros: ${JSON.stringify(profile)}`;
+ $("aiPrompt").value=prompt;go("ai");
+}
+function copyAIPrompt(){if(!$("aiPrompt").value)makeAIPrompt();let t=$("aiPrompt");t.select();document.execCommand("copy");$("aiMsg").textContent="Solicitud copiada ♡"}
+function extractJSONObject(str){
+ let s=str.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();
+ let start=s.indexOf("{"),end=s.lastIndexOf("}");
+ if(start===-1||end===-1||end<=start)throw new Error("No se encontró un objeto JSON válido.");
+ return JSON.parse(s.slice(start,end+1));
+}
+function importAIPlan(){
+ try{
+ let obj=extractJSONObject($("aiResponse").value);
+ if(!Array.isArray(obj.menu)||obj.menu.length!==7||!Array.isArray(obj.recipes)||!obj.shopping||typeof obj.shopping!=="object")throw new Error("Faltan secciones o los 7 días del menú.");
+ obj.menu.forEach((d)=>{if(!Array.isArray(d)||d.length<5)throw new Error("Cada día debe tener nombre y cuatro comidas.")});
+ let plans=read("aiPlans");plans[current]={menu:obj.menu,recipes:obj.recipes,shopping:obj.shopping,coach_note:obj.coach_note||"",created:new Date().toISOString()};write("aiPlans",plans);render();$("aiMsg").textContent="Semana "+current+" actualizada correctamente ♡ "+(obj.coach_note||"");go("week");
+ }catch(e){$("aiMsg").textContent="No se pudo importar: "+e.message+". Pega el JSON completo."}
+}
+$("date").value=$("reviewDate").value=$("gymDate").value=new Date().toISOString().slice(0,10);initWeeks();render();renderHistory();renderGym();
+</script>
