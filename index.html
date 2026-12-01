@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#e94f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>My Pink Premium · Nutrition & Body Plan</title>
+<style>
+:root{--pink:#e94f91;--deep:#8d2858;--rose:#f8c8dc;--pale:#fff4f8;--soft:#fde5ef;--ink:#422536;--muted:#8d7180;--line:#f1c8d9;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff7fa,#fdeaf2);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{padding:28px 18px 20px;background:linear-gradient(120deg,#f7b5cf,#fbe0eb 55%,#fff7fa);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+h1{margin:0;color:#8e2457;font-size:clamp(28px,5vw,44px);letter-spacing:-1.5px}
+header p{margin:7px 0 0;color:#74324f}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#9b426b}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0;position:sticky;top:0;background:#fff8fb;z-index:5;border-bottom:1px solid var(--line)}
+nav button,.btn{border:0;border-radius:999px;padding:10px 15px;background:#f9d7e5;color:#87365b;font-weight:700;white-space:nowrap;cursor:pointer;font-size:13px;transition:0.2s}
+nav button.active,.btn.primary{background:var(--pink);color:white}
+.btn:active{transform:scale(0.97)}
+main{max-width:1120px;margin:20px auto;padding:0 16px 50px}
+.tab{display:none}.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 7px 24px #a33b6810;margin-bottom:13px}
+.metric{font-size:27px;font-weight:850;color:var(--deep)}
+.muted{color:var(--muted);font-size:13px}
+.card h2{margin:0 0 12px;color:var(--deep);font-size:19px}
+.card h3{color:#a63c6d;margin:8px 0}
+.pill{display:inline-block;background:#fff0f6;color:#a33167;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;margin-bottom:8px;text-transform:capitalize}
+label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffafd;color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;accent-color:var(--pink);transform:scale(1.15);margin-right:8px}
+textarea{min-height:75px}
+.check{display:flex;align-items:center;padding:7px 0;font-size:14px;cursor:pointer}
+.progress{height:10px;border-radius:20px;background:#f9e2ec;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#f39abd,#d83d83);width:0%;transition:width 0.3s ease}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:9px;border-bottom:1px solid #f4dce6;text-align:left;vertical-align:top}
+th{color:#91315e;background:#fff3f8}
+.daygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.meal{padding:11px 0;border-bottom:1px dashed #f0ccdc}
+.meal:last-child{border:0}
+.meal b{color:#9a3264}
+.recipe{border:1px solid #f1d2df;border-radius:14px;padding:12px;margin:9px 0;background:#fffafd}
+.recipe summary{cursor:pointer;font-weight:800;color:#8d2858}
+.recipe ul,.recipe ol{margin-top:7px;padding-left:22px;font-size:13px;line-height:1.5}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+footer{text-align:center;color:#9b7d8d;padding:25px;font-size:12px}
+@media(max-width:720px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .daygrid,.grid.two{grid-template-columns:1fr}
+  nav{margin:0 -16px;padding-left:16px}
+  .card{padding:13px}
+}
+@media print{
+  nav,.btn,.no-print{display:none!important}
+  .tab{display:block!important;page-break-after:always}
+  body{background:white}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">My Pink Premium · Body & Nutrition Tracker</div>
+    <h1>Mi plan de recomposición ♡</h1>
+    <p>Menos grasa corporal · Más fuerza · Glúteos fuertes · Hábitos sostenibles</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <button class="active" data-tab="inicio">Inicio</button>
+    <button data-tab="diario">Mi día</button>
+    <button data-tab="menu">Menú semanal</button>
+    <button data-tab="recetas">Recetario</button>
+    <button data-tab="compras">Lista de compras</button>
+    <button data-tab="entreno">Entrenamiento</button>
+    <button data-tab="progreso">Mi progreso</button>
+  </nav>
+</div>
+
+<main>
+  <!-- INICIO -->
+  <section id="inicio" class="tab active">
+    <div class="grid">
+      <div class="card"><div class="muted">Peso inicial</div><div class="metric">51 kg</div><div class="muted">Referencia de partida</div></div>
+      <div class="card"><div class="muted">Proteína diaria</div><div class="metric">85–100 g</div><div class="muted">Objetivo orientativo</div></div>
+      <div class="card"><div class="muted">Carbohidratos</div><div class="metric">160–210 g</div><div class="muted">Ajustar al entrenamiento</div></div>
+      <div class="card"><div class="muted">Grasas</div><div class="metric">45–55 g</div><div class="muted">Priorizar grasas insaturadas</div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2>Objetivos de hoy</h2>
+        <div id="todayLabel" class="pill"></div>
+        <label class="check"><input type="checkbox" class="habit" data-key="breakfast">Desayuno registrado</label>
+        <label class="check"><input type="checkbox" class="habit" data-key="lunch">Almuerzo registrado</label>
+        <label class="check"><input type="checkbox" class="habit" data-key="snack">Merienda registrada</label>
+        <label class="check"><input type="checkbox" class="habit" data-key="dinner">Cena registrada</label>
+        <label class="check"><input type="checkbox" class="habit" data-key="water">Agua suficiente</label>
+        <label class="check"><input type="checkbox" class="habit" data-key="protein">Proteína del día cubierta</label>
+        <label class="check"><input type="checkbox" class="habit" data-key="movement">Entrenamiento / movimiento</label>
+        <div class="progress"><span id="habitBar"></span></div>
+        <p class="muted" id="habitText">0 de 7 hábitos completados</p>
+      </div>
+
+      <div class="card">
+        <h2>Guía diaria</h2>
+        <p><b>Proteína:</b> 85–100 g repartidos en 3–5 momentos.</p>
+        <p><b>Carbohidratos:</b> incluye arroz, papa, camote, avena, quinua o pan; no los elimines.</p>
+        <p><b>Grasas:</b> mide aceite, palta y frutos secos; no necesitas evitarlos.</p>
+        <p><b>Verduras:</b> 1–2 puños en almuerzo y cena.</p>
+        <p class="muted">Las cifras son un punto de partida, no una prescripción clínica. No se fija un déficit calórico sin conocer edad, actividad total y evolución.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Registro rápido de hoy</h2>
+      <div class="grid two">
+        <div><label>Agua (vasos de 250 ml)</label><input id="waterGlasses" type="number" min="0" max="20" value="0"></div>
+        <div><label>Proteína estimada (g)</label><input id="proteinGrams" type="number" min="0" value="0"></div>
+      </div>
+      <label>Notas de hoy</label>
+      <textarea id="dailyNotes" placeholder="Hambre, energía, digestión, antojos o algo que quieras observar..."></textarea>
+      <div class="btn-group">
+        <button class="btn primary" onclick="saveDay()">Guardar mi día</button>
+        <span id="saveMsg" class="muted"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MI DÍA -->
+  <section id="diario" class="tab">
+    <div class="card">
+      <h2>Mi registro diario ♡</h2>
+      <label>Fecha</label>
+      <input type="date" id="entryDate" onchange="loadEntry(true)">
+      <div class="grid two">
+        <div><label>Desayuno · qué y cuánto</label><textarea id="dBreakfast" placeholder="Ej. 2 huevos, 2 tostadas, papaya..."></textarea></div>
+        <div><label>Almuerzo · qué y cuánto</label><textarea id="dLunch" placeholder="Ej. pollo, ¾ taza arroz, ensalada..."></textarea></div>
+        <div><label>Merienda</label><textarea id="dSnack" placeholder="Ej. yogur griego + fruta..."></textarea></div>
+        <div><label>Cena</label><textarea id="dDinner" placeholder="Ej. tortilla + papa sancochada..."></textarea></div>
+      </div>
+      <div class="grid two">
+        <div><label>Agua (vasos)</label><input type="number" id="dWater" min="0"></div>
+        <div><label>Proteína aproximada (g)</label><input type="number" id="dProtein" min="0"></div>
+      </div>
+      <div class="grid two">
+        <div><label>Energía</label><select id="dEnergy"><option>Muy baja</option><option>Regular</option><option selected>Buena</option><option>Excelente</option></select></div>
+        <div><label>Hambre nocturna</label><select id="dHunger"><option>Muy poca</option><option selected>Normal</option><option>Bastante</option><option>Excesiva</option></select></div>
+      </div>
+      <label>Notas</label>
+      <textarea id="dNotes"></textarea>
+      <div class="btn-group">
+        <button class="btn primary" onclick="saveEntry()">Guardar registro de fecha</button>
+        <button class="btn" onclick="loadEntry(false)">Cargar fecha</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ SEMANAL -->
+  <section id="menu" class="tab">
+    <div class="card">
+      <h2>Menú semanal adaptado a tus horarios</h2>
+      <p class="muted">Porciones orientativas: proteína 1–1.5 palmas; carbohidrato 1 puño; verduras 1–2 puños. En días de gimnasio incluye carbohidrato antes o después según tolerancia.</p>
+      <div id="weeklyMenu" class="daygrid"></div>
+    </div>
+  </section>
+
+  <!-- RECETARIO -->
+  <section id="recetas" class="tab">
+    <div class="card">
+      <h2>Recetario práctico · 1 porción</h2>
+      <p class="muted">Usa sartén antiadherente, horno o cocción. Ajusta sal y condimentos a tu gusto. Cantidades aproximadas.</p>
+      <div id="recipes"></div>
+    </div>
+  </section>
+
+  <!-- LISTA DE COMPRAS -->
+  <section id="compras" class="tab">
+    <div class="card">
+      <h2>Lista de compras semanal ♡</h2>
+      <p class="muted">Cantidades estimadas para una persona siguiendo el menú propuesto. Marca lo que ya tienes; ajusta si compartes comidas o cambias platos.</p>
+      <div id="shopping"></div>
+      <div class="btn-group">
+        <button class="btn primary" onclick="window.print()">Imprimir lista / guardar PDF</button>
+        <button class="btn" onclick="clearShopping()">Desmarcar todo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRENAMIENTO -->
+  <section id="entreno" class="tab">
+    <div class="card">
+      <h2>Registro de entrenamiento</h2>
+      <p class="muted">Registra cargas y repeticiones con técnica controlada. La rutina debe coordinarse con tu programa real del gimnasio y recuperación.</p>
+      <label>Fecha</label>
+      <input type="date" id="workDate">
+      <label>Ejercicio</label>
+      <select id="exercise">
+        <option>Hip thrust</option>
+        <option>Sentadilla</option>
+        <option>Peso muerto rumano</option>
+        <option>Prensa</option>
+        <option>Abducción</option>
+        <option>Otro</option>
+      </select>
+      <div class="grid two">
+        <div><label>Peso utilizado (kg)</label><input id="load" type="number" min="0" step="0.5"></div>
+        <div><label>Series × repeticiones</label><input id="setsReps" placeholder="Ej. 3 × 10"></div>
+      </div>
+      <label>Notas de técnica / esfuerzo</label>
+      <textarea id="trainNotes"></textarea>
+      <div class="btn-group">
+        <button class="btn primary" onclick="saveWorkout()">Guardar entrenamiento</button>
+      </div>
+      <div id="workHistory" style="margin-top:15px"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESO Y RESPALDO -->
+  <section id="progreso" class="tab">
+    <div class="card">
+      <h2>Mediciones semanales</h2>
+      <p class="muted">Mide en condiciones similares, idealmente por la mañana. No interpretes una sola medición: observa tendencias de 3–4 semanas.</p>
+      <div class="grid two">
+        <div><label>Semana / fecha</label><input id="measureDate" type="date"></div>
+        <div><label>Peso (kg)</label><input id="measureWeight" type="number" step=".1" placeholder="51"></div>
+        <div><label>Cintura (cm)</label><input id="measureWaist" type="number" step=".1"></div>
+        <div><label>Cadera / glúteos (cm)</label><input id="measureHip" type="number" step=".1"></div>
+      </div>
+      <div class="grid two">
+        <div><label>Energía</label><select id="measureEnergy"><option>Muy baja</option><option>Regular</option><option>Buena</option><option>Excelente</option></select></div>
+        <div><label>Rendimiento en glúteos</label><select id="measurePerformance"><option>Bajó</option><option>Igual</option><option>Mejoró</option></select></div>
+      </div>
+      <label>Observaciones</label>
+      <textarea id="measureNotes"></textarea>
+      <div class="btn-group">
+        <button class="btn primary" onclick="saveMeasure()">Guardar medición</button>
+      </div>
+      <div id="measureHistory" style="margin-top:15px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Cómo interpretar el progreso</h2>
+      <ul>
+        <li>Cintura baja y fuerza estable: continúa.</li>
+        <li>Fuerza baja, fatiga o hambre intensa: revisa alimentación, sueño y recuperación; no recortes más.</li>
+        <li>Peso estable con mejor rendimiento y medidas favorables: puede ser una recomposición positiva.</li>
+        <li>Si tras 3–4 semanas no hay tendencia, revisa constancia y porciones antes de cambiar el plan.</li>
+      </ul>
+      <p class="muted">No existe reducción localizada de grasa abdominal. La recomposición depende de alimentación, entrenamiento progresivo, descanso y tiempo.</p>
+    </div>
+
+    <div class="card no-print">
+      <h2>Copia de seguridad de mis datos ♡</h2>
+      <p class="muted">Tus registros se guardan en este navegador. Descarga un archivo de respaldo periódicamente para no perder tu historial si cambias de celular o borras el historial.</p>
+      <div class="btn-group">
+        <button class="btn primary" onclick="exportData()">Descargar respaldo (.json)</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">Restaurar respaldo</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  MY PINK PREMIUM · Pequeños hábitos, cambios sostenibles ♡<br>
+  Los registros se guardan en este navegador/dispositivo.
+</footer>
+
+<script>
+const menu=[
+  ["Lunes · Casa","Huevos revueltos (2) + 2 tostadas integrales + fruta","Pollo a la plancha + ¾ taza arroz + ensalada","Yogur griego natural","Tortilla de 2 huevos con verduras + papa pequeña"],
+  ["Martes · Gym + Trujillo","Avena con leche + 2 huevos + fruta (post-gym)","Pollo a la plancha + arroz + ensalada (fuera)","Yogur o sándwich pequeño de pollo + fruta","Pescado a la plancha + camote + verduras"],
+  ["Miércoles · Gym + clases largas","2 huevos + pan integral + leche o yogur (post-gym)","Pollo o pescado + arroz/papa + ensalada (fuera)","Sándwich integral de pollo; fruta o yogur para la tarde","Tortilla de huevo con verduras + papa sancochada"],
+  ["Jueves · Gym","Pan integral + 2 huevos + queso fresco + leche","Carne magra + arroz + ensalada","Yogur griego + fruta","Atún con papa sancochada, tomate y pepino"],
+  ["Viernes · Recuperación","Omelette de 2 huevos + pan integral + fruta","Lentejas + arroz moderado + pollo o huevo + ensalada","Fruta + queso fresco","Pollo deshilachado + verduras + camote"],
+  ["Sábado · Flexible","Avena con leche + plátano + 2 huevos","Pescado sudado + arroz + ensalada","Yogur griego + fruta","Sándwich de pollo o tortilla + papa + verduras"],
+  ["Domingo · Desayuno fuera","Pan con pollo o huevo + café con leche; jugo sin azúcar opcional","Almuerzo familiar: pollo/pescado/carne + arroz o papa + ensalada","Yogur o fruta + queso fresco","Tortilla de verduras + pan integral o papa"]
+];
+const names=["Desayuno","Almuerzo","Merienda","Cena"];
+document.getElementById("weeklyMenu").innerHTML=menu.map(d=>`<div class="recipe"><h3>${d[0]}</h3>${d.slice(1).map((x,j)=>`<div class="meal"><b>${names[j]}:</b><br>${x}</div>`).join("")}</div>`).join("");
+
+const recipes=[
+  ["Avena cremosa con huevos","Avena 40 g, leche 200 ml, 1 plátano pequeño, canela; 2 huevos.","Cocina la avena con leche y canela 5–7 min. Sirve con plátano. Prepara los huevos revueltos en sartén antiadherente."],
+  ["Pollo a la plancha con arroz","Pechuga 120–140 g, arroz cocido ¾ taza, ensalada 1–2 tazas, aceite 1 cucharadita.","Sazona el pollo con limón, ajo, pimienta y poca sal. Cocina a la plancha hasta que esté completamente cocido. Sirve con arroz y ensalada."],
+  ["Yogur con fruta","Yogur griego natural 170–200 g, 1 fruta, 10 almendras.","Coloca el yogur en un recipiente, agrega fruta picada y almendras. Ideal como merienda."],
+  ["Pescado con camote","Pescado 130–150 g, camote 150 g, verduras 1–2 tazas, aceite 1 cucharadita.","Hornea o cocina el pescado en sartén con limón, ajo y hierbas. Sancocha el camote. Cocina verduras al vapor o saltea con poco aceite."],
+  ["Tortilla de verduras","2 huevos, espinaca/tomate/zapallito 1 taza, queso fresco 25 g, 1 papa pequeña.","Saltea las verduras con unas gotas de aceite. Añade huevos batidos y queso. Cocina tapado a fuego bajo. Acompaña con papa sancochada."],
+  ["Lentejas completas","Lentejas cocidas ¾–1 taza, arroz cocido ½ taza, 1 huevo o pollo 100 g, ensalada.","Sofríe cebolla, ajo y tomate con 1 cucharadita de aceite. Añade lentejas cocidas y agua; hierve 8–10 min. Sirve con arroz y huevo o pollo."],
+  ["Atún con papa","Atún en agua escurrido 1 lata (100–120 g), papa 180 g, tomate y pepino 1 taza, limón.","Sancocha la papa y córtala. Mezcla con atún, tomate, pepino, limón, pimienta y una cucharadita de aceite o palta pequeña."],
+  ["Sándwich integral de pollo","Pan integral 2 rebanadas, pollo cocido 90–100 g, tomate, lechuga, palta ¼ pequeña.","Deshilacha pollo cocido. Coloca sobre el pan con tomate, lechuga y palta. Evita añadir mayonesa en exceso."],
+  ["Pescado sudado","Pescado 140 g, tomate 1, cebolla ¼, limón, culantro, arroz cocido ½–¾ taza.","En una olla coloca cebolla y tomate en rodajas con un chorrito de agua. Añade pescado, limón y culantro. Tapa y cocina 8–12 min, hasta que esté hecho. Sirve con arroz."],
+  ["Bistec con quinua","Carne magra 120 g, quinua cocida ¾ taza, verduras 1 taza.","Sazona la carne y cocínala a la plancha. Lava la quinua y cocínala en agua hasta que esté tierna. Acompaña con verduras."],
+  ["Desayuno fuera","Pan con huevo o pollo; café con leche. Si eliges jugo, que sea pequeño y sin azúcar añadida.","Pide una fuente de proteína, evita que el pan venga muy cargado de mayonesa y disfruta sin compensar saltándote comidas."]
+];
+document.getElementById("recipes").innerHTML=recipes.map(r=>`<details class="recipe"><summary>${r[0]}</summary><p><b>Ingredientes:</b> ${r[1]}</p><p><b>Preparación:</b> ${r[2]}</p></details>`).join("");
+
+const shopping={
+  "Proteínas":["Pollo 700–800 g","Pescado 450–500 g","Atún en agua 1 lata","Huevos 12 unidades","Carne magra 120–150 g","Yogur griego natural 700–900 g","Leche 1 litro","Queso fresco 100 g"],
+  "Carbohidratos":["Avena 150 g","Arroz (en crudo) 250–300 g","Papa 500–600 g","Camote 300–400 g","Pan integral 1 paquete pequeño","Lentejas 150 g en seco","Quinua 60–80 g en seco"],
+  "Frutas":["Plátanos 4–5","Manzanas/mandarinas 4–5","Papaya o fresas 1 porción familiar"],
+  "Verduras":["Tomate 5–6","Pepino 2","Lechuga 1 pequeña","Espinaca 1 atado","Brócoli 1 cabeza pequeña","Zapallito/vainitas 400 g","Cebolla 2","Limón 4–5","Ajo y culantro"],
+  "Grasas y extras":["Palta 2 pequeñas","Almendras/nueces 80–100 g","Aceite de oliva o vegetal","Canela, pimienta y hierbas"]
+};
+document.getElementById("shopping").innerHTML=Object.entries(shopping).map(([cat,items])=>`<div class="recipe"><h3>${cat}</h3>${items.map(x=>`<label class="check"><input type="checkbox" class="shop"> ${x}</label>`).join("")}</div>`).join("");
+
+function todayISO(){
+  const d=new Date();
+  d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  return d.toISOString().slice(0,10);
+}
+function clearShopping(){document.querySelectorAll(".shop").forEach(x=>x.checked=false);saveChecks()}
+function dateKey(){return document.getElementById("entryDate").value||todayISO()}
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+function saveDay(){
+  let o=get("pink_days");
+  o[todayISO()]={water:waterGlasses.value,protein:proteinGrams.value,notes:dailyNotes.value};
+  put("pink_days",o);
+  saveMsg.textContent=" Guardado en este dispositivo ♡";
+  setTimeout(()=>saveMsg.textContent="",3000);
+}
+function loadTodayData(){
+  const t=todayISO();
+  const dayData=get("pink_days")[t];
+  if(dayData){
+    waterGlasses.value=dayData.water||0;
+    proteinGrams.value=dayData.protein||0;
+    dailyNotes.value=dayData.notes||"";
+  }
+  const habData=get("pink_habits")[t];
+  const boxes=[...document.querySelectorAll(".habit")];
+  if(habData && Array.isArray(habData)){
+    boxes.forEach((b,i)=>b.checked=!!habData[i]);
+  }
+  updateHabitBar();
+}
+function updateHabitBar(){
+  let a=[...document.querySelectorAll(".habit")],n=a.filter(z=>z.checked).length;
+  habitBar.style.width=(n/7*100)+"%";
+  habitText.textContent=n+" de 7 hábitos completados";
+}
+
+function saveEntry(){
+  let o=get("pink_entries");
+  o[dateKey()]={breakfast:dBreakfast.value,lunch:dLunch.value,snack:dSnack.value,dinner:dDinner.value,water:dWater.value,protein:dProtein.value,energy:dEnergy.value,hunger:dHunger.value,notes:dNotes.value};
+  put("pink_entries",o);
+  alert("Registro guardado ♡");
+}
+function loadEntry(silent){
+  let x=get("pink_entries")[dateKey()];
+  if(!x){
+    if(!silent) alert("No hay registro para esta fecha.");
+    dBreakfast.value="";dLunch.value="";dSnack.value="";dDinner.value="";dWater.value="";dProtein.value="";dEnergy.value="Buena";dHunger.value="Normal";dNotes.value="";
+    return;
+  }
+  dBreakfast.value=x.breakfast||"";dLunch.value=x.lunch||"";dSnack.value=x.snack||"";dDinner.value=x.dinner||"";dWater.value=x.water||"";dProtein.value=x.protein||"";dEnergy.value=x.energy||"Buena";dHunger.value=x.hunger||"Normal";dNotes.value=x.notes||"";
+}
+
+function saveWorkout(){
+  let o=get("pink_workouts");
+  let k=workDate.value||todayISO();
+  o[k]=o[k]||[];
+  o[k].push({exercise:exercise.value,load:load.value,sets:setsReps.value,notes:trainNotes.value});
+  put("pink_workouts",o);
+  renderWork();
+  alert("Entrenamiento guardado ♡");
+}
+function renderWork(){
+  let o=get("pink_workouts");
+  workHistory.innerHTML=Object.entries(o).sort().reverse().map(([d,a])=>`<div class="recipe"><b>${d}</b><br>${a.map(x=>`${x.exercise}: ${x.load||"—"} kg · ${x.sets||"—"} ${x.notes?"· "+x.notes:""}`).join("<br>")}</div>`).join("");
+}
+
+function saveMeasure(){
+  let o=get("pink_measures");
+  let d=measureDate.value||todayISO();
+  o[d]={weight:measureWeight.value,waist:measureWaist.value,hip:measureHip.value,energy:measureEnergy.value,performance:measurePerformance.value,notes:measureNotes.value};
+  put("pink_measures",o);
+  renderMeasures();
+  alert("Medición guardada ♡");
+}
+function renderMeasures(){
+  let o=get("pink_measures");
+  measureHistory.innerHTML="<h3>Historial</h3>"+Object.entries(o).sort().reverse().map(([d,x])=>`<div class="recipe"><b>${d}</b> · Peso ${x.weight||"—"} kg · Cintura ${x.waist||"—"} cm · Cadera ${x.hip||"—"} cm<br>Energía: ${x.energy}; glúteos: ${x.performance}<br>${x.notes||""}</div>`).join("");
+}
+
+function saveChecks(){
+  let o={};
+  document.querySelectorAll(".shop").forEach((x,i)=>o[i]=x.checked);
+  put("pink_shop",o);
+}
+function loadChecks(){
+  let o=get("pink_shop");
+  document.querySelectorAll(".shop").forEach((x,i)=>x.checked=!!o[i]);
+  document.querySelectorAll(".shop").forEach(x=>x.addEventListener("change",saveChecks));
+}
+
+function exportData(){
+  const backup={
+    pink_days:get("pink_days"),
+    pink_habits:get("pink_habits"),
+    pink_entries:get("pink_entries"),
+    pink_workouts:get("pink_workouts"),
+    pink_measures:get("pink_measures"),
+    pink_shop:get("pink_shop")
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`respaldo_pink_premium_${todayISO()}.json`;
+  a.click();
+}
+function importData(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const data=JSON.parse(ev.target.result);
+      ["pink_days","pink_habits","pink_entries","pink_workouts","pink_measures","pink_shop"].forEach(k=>{
+        if(data[k]) put(k,data[k]);
+      });
+      loadTodayData();loadEntry(true);loadChecks();renderWork();renderMeasures();
+      alert("Respaldo restaurado correctamente ♡");
+    }catch(err){
+      alert("El archivo no es un respaldo válido.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+document.querySelectorAll(".habit").forEach(x=>x.addEventListener("change",()=>{
+  updateHabitBar();
+  let a=[...document.querySelectorAll(".habit")];
+  let o=get("pink_habits");
+  o[todayISO()]=a.map(z=>z.checked);
+  put("pink_habits",o);
+}));
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById(b.dataset.tab).classList.add("active");
+}));
+
+const t=todayISO();
+todayLabel.textContent=new Date().toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
+entryDate.value=t;workDate.value=t;measureDate.value=t;
+loadTodayData();loadEntry(true);loadChecks();renderWork();renderMeasures();
+</script>
+</body>
+</html>
